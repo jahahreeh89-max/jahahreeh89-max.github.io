@@ -259,6 +259,35 @@
       .article-list .a-title { font-weight: 600; }
       .article-list .a-note { color: var(--ink-soft); font-size: 0.92rem; display: block; font-weight: 400; }
 
+      /* ---------- videos ---------- */
+      .video-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; margin-top: 30px; }
+      @media (max-width: 900px) { .video-grid { grid-template-columns: 1fr; } }
+      .video { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); display: flex; flex-direction: column; }
+      .player { position: relative; aspect-ratio: 16 / 9; background: #04141a; }
+      .player iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
+      .player-thumb { appearance: none; border: 0; padding: 0; margin: 0; cursor: pointer; position: absolute; inset: 0; width: 100%; height: 100%; background: #04141a; display: block; }
+      .player-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+      .player-thumb .play-btn {
+        position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+        width: 68px; height: 68px; border-radius: 50%;
+        background: rgba(4, 20, 26, 0.78); border: 2px solid rgba(234, 244, 242, 0.85);
+        display: flex; align-items: center; justify-content: center;
+        transition: background 0.18s ease, border-color 0.18s ease;
+      }
+      .player-thumb:hover .play-btn, .player-thumb:focus-visible .play-btn { background: var(--gold); border-color: var(--gold); }
+      .player-thumb:focus-visible { outline: 3px solid var(--gold-bright); outline-offset: -3px; }
+      .player .runtime {
+        position: absolute; right: 10px; bottom: 10px; z-index: 2;
+        font-family: "IBM Plex Mono", monospace; font-size: 0.78rem; font-weight: 500;
+        background: rgba(4, 20, 26, 0.85); color: #eaf4f2; border-radius: 5px; padding: 2px 8px;
+        pointer-events: none;
+      }
+      .video .body { padding: 20px 22px 22px; display: flex; flex-direction: column; flex: 1; }
+      .video h3 { font-size: 1.1rem; }
+      .video .desc { color: var(--ink-soft); font-size: 0.96rem; }
+      .video-meta { margin-top: auto; padding-top: 6px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 14px; font-size: 0.92rem; }
+      .video-meta .rt { font-family: "IBM Plex Mono", monospace; font-size: 0.82rem; color: var(--ink-soft); }
+
       /* ---------- footer ---------- */
       footer.site { border-top: 1px solid var(--line); padding: 44px 0 54px; background: var(--bg-soft); }
       .foot-grid { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 34px; }
@@ -283,6 +312,7 @@
           <button type="button" data-nav="publications">Publications</button>
           <button type="button" data-nav="book">The Book</button>
           <button type="button" data-nav="posts">Posts &amp; Ideas</button>
+          <button type="button" data-nav="videos">Videos</button>
         </nav>
       </div>
     </header>
@@ -811,6 +841,84 @@
           </div>
         </section>
       </div>
+
+      <!-- ============================ VIDEOS ============================ -->
+      <div class="page" id="page-videos">
+        <section class="band">
+          <div class="wrap">
+            <p class="label">Videos · YouTube</p>
+            <h2>The films</h2>
+            <p class="lede">Short cinematic scientific films, each scene explaining itself in its own audio — no added narration. They present the hypotheses of the papers and the book as proposals and questions, not as claims of cures. Press play to watch here, or follow any film to YouTube.</p>
+            <p><a href="https://www.youtube.com/@jahahreeh89" target="_blank" rel="noopener">More on YouTube — @jahahreeh89</a></p>
+
+            <div class="video-grid">
+              <article class="video">
+                <div class="player">
+                  <button type="button" class="player-thumb" data-yt="4aGqRjv7gQs" aria-label="Play video: Metformin, Stress &amp; AMPK activates Jumping Genes: From Brain Plasticity to Human Life Creation.">
+                    <img src="https://i.ytimg.com/vi/4aGqRjv7gQs/hqdefault.jpg" alt="Thumbnail for the film Metformin, Stress &amp; AMPK activates Jumping Genes" loading="lazy" />
+                    <span class="play-btn" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 26 26"><path d="M9 5 L21 13 L9 21 Z" fill="#eaf4f2"/></svg></span>
+                  </button>
+                  <span class="runtime">3:38</span>
+                </div>
+                <div class="body">
+                  <h3>Metformin, Stress &amp; AMPK activates Jumping Genes: From Brain Plasticity to Human Life Creation.</h3>
+                  <p class="desc">A 2026 yeast study confirmed his 2018 hypothesis: metformin, through stress and AMPK, switches on Ty1 “jumping genes” and extends lifespan.</p>
+                  <p class="video-meta"><span class="rt">Running time 3:38</span><a href="https://www.youtube.com/watch?v=4aGqRjv7gQs" target="_blank" rel="noopener">Watch on YouTube</a></p>
+                </div>
+              </article>
+
+              <article class="video">
+                <div class="player">
+                  <button type="button" class="player-thumb" data-yt="h9nqLQzUj0w" aria-label="Play video: Anesthesia and Egg Activation: Stress Links Consciousness with the Creation of All Human Life">
+                    <img src="https://i.ytimg.com/vi/h9nqLQzUj0w/hqdefault.jpg" alt="Thumbnail for the film Anesthesia and Egg Activation" loading="lazy" />
+                    <span class="play-btn" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 26 26"><path d="M9 5 L21 13 L9 21 Z" fill="#eaf4f2"/></svg></span>
+                  </button>
+                  <span class="runtime">3:38</span>
+                </div>
+                <div class="body">
+                  <h3>Anesthesia and Egg Activation: Stress Links Consciousness with the Creation of All Human Life</h3>
+                  <p class="desc">Isoflurane and propofol activate eggs by inducing stress — the link he proposed between oocyte activation, anesthesia, and consciousness.</p>
+                  <p class="video-meta"><span class="rt">Running time 3:38</span><a href="https://www.youtube.com/watch?v=h9nqLQzUj0w" target="_blank" rel="noopener">Watch on YouTube</a></p>
+                </div>
+              </article>
+
+              <article class="video">
+                <div class="player">
+                  <button type="button" class="player-thumb" data-yt="YG0Zz0L3QW8" aria-label="Play video: The Language of Life: Stress, Challenge, and the Hidden Unity of Living Things.">
+                    <img src="https://i.ytimg.com/vi/YG0Zz0L3QW8/hqdefault.jpg" alt="Thumbnail for the film The Language of Life" loading="lazy" />
+                    <span class="play-btn" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 26 26"><path d="M9 5 L21 13 L9 21 Z" fill="#eaf4f2"/></svg></span>
+                  </button>
+                  <span class="runtime">3:38</span>
+                </div>
+                <div class="body">
+                  <h3>The Language of Life: Stress, Challenge, and the Hidden Unity of Living Things.</h3>
+                  <p class="desc">The trailer for his book “The Language of Life” — stress, challenge, and the hidden unity of living things, from a single cell to the whole planet.</p>
+                  <p class="video-meta"><span class="rt">Running time 3:38</span><a href="https://www.youtube.com/watch?v=YG0Zz0L3QW8" target="_blank" rel="noopener">Watch on YouTube</a></p>
+                </div>
+              </article>
+
+              <article class="video">
+                <div class="player">
+                  <button type="button" class="player-thumb" data-yt="1v0ZqUj2nEw" aria-label="Play video: Metformin inhibits HIV-1 replication: A treatment strategy to cure HIV.">
+                    <img src="https://i.ytimg.com/vi/1v0ZqUj2nEw/hqdefault.jpg" alt="Thumbnail for the film Metformin inhibits HIV-1 replication" loading="lazy" />
+                    <span class="play-btn" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 26 26"><path d="M9 5 L21 13 L9 21 Z" fill="#eaf4f2"/></svg></span>
+                  </button>
+                  <span class="runtime">2:35</span>
+                </div>
+                <div class="body">
+                  <h3>Metformin inhibits HIV-1 replication: A treatment strategy to cure HIV.</h3>
+                  <p class="desc">His first film: the proposal that metformin, by inducing cellular stress, could slow aging in progeria cells and wake dormant HIV-1 so the immune system can find it.</p>
+                  <p class="video-meta"><span class="rt">Running time 2:35</span><a href="https://www.youtube.com/watch?v=1v0ZqUj2nEw" target="_blank" rel="noopener">Watch on YouTube</a></p>
+                </div>
+              </article>
+            </div>
+
+            <div class="cta-row" style="margin-top:34px">
+              <a class="btn" href="https://www.youtube.com/@jahahreeh89" target="_blank" rel="noopener">More on YouTube — @jahahreeh89</a>
+            </div>
+          </div>
+        </section>
+      </div>
     </main>
 
     <footer class="site">
@@ -845,7 +953,7 @@
 
     <script>
       (function () {
-        var pages = ["home", "biography", "publications", "book", "posts"];
+        var pages = ["home", "biography", "publications", "book", "posts", "videos"];
         function show(name) {
           if (pages.indexOf(name) === -1) name = "home";
           pages.forEach(function (p) {
@@ -874,6 +982,22 @@
           show(location.hash.replace("#", "") || "home");
         });
         show(location.hash.replace("#", "") || "home");
+
+        document.querySelectorAll(".player-thumb").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var id = btn.getAttribute("data-yt");
+            var player = btn.closest(".player");
+            if (!id || !player) return;
+            var iframe = document.createElement("iframe");
+            iframe.src = "https://www.youtube-nocookie.com/embed/" + id + "?autoplay=1&rel=0";
+            iframe.title = btn.getAttribute("aria-label").replace(/^Play video: /, "");
+            iframe.setAttribute("allow", "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share");
+            iframe.setAttribute("allowfullscreen", "");
+            iframe.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
+            player.innerHTML = "";
+            player.appendChild(iframe);
+          });
+        });
       })();
     </script>
   </body>
